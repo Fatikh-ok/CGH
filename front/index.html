@@ -1,60 +1,160 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="./style.css">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Карточный хаб</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header>
-        <div class="logo">
-            <img src="" alt="">
-            <h3>Карточный хаб</h3>
-        </div>
-        <div class="header_buttons">
-            <button class="header_login"></button>
-            <button class="header_register"></button>
-        </div>
+  <div class="page">
+
+    <header class="header">
+      <a class="logo" href="#"><span class="logo-suit">&#9824;&#xFE0E;</span>Карточный хаб</a>
+      <div class="auth">
+        <a class="btn btn-ghost" href="#">Войти</a>
+        <a class="btn btn-gold" href="#">Регистрация</a>
+      </div>
     </header>
 
     <section class="hero">
-        <div class="hero_text">
-            <h1 class="hero-title">Садись за стол. Игра уже раздана</h1>
-            <p class="hero-description"></p>
-        </div>
-        <div class="hero_cards"></div>
+      <div class="hero-text">
+        <h1>Садись за стол. Игра уже раздана.</h1>
+        <p>Десять карточных игр в одном месте. Войди, выбери стол и играй с друзьями или случайными соперниками.</p>
+      </div>
+      <div class="hero-cards" aria-hidden="true">
+        <div class="hero-card left"><span class="black">&#9824;&#xFE0E;</span></div>
+        <div class="hero-card center"><span class="red">&#9829;&#xFE0E;</span></div>
+        <div class="hero-card right"><span class="red">&#9830;&#xFE0E;</span></div>
+      </div>
     </section>
 
-    <section class="tables">
-        <div class="tables_title">
-            <h3>Игровые столы</h3>
-        </div>
-        <div class="tables_games">
-            <div class="tables_game">
-                <div class="tables_game-logo"><img src="" alt=""></div>
-                <h3 class="tables_game-title">Дурак</h3>
-                <p class="tables_game-description">Lorem ipsum dolor sit amet consectetur adipisicing elit. Laborum molestiae itaque repellendus voluptatibus similique excepturi.</p>
-            </div>
-        </div>
+    <section>
+      <h2>Игровые столы</h2>
+      <div class="tables">
+
+        <article class="table">
+          <div class="mini-card"><span class="black">&#9824;&#xFE0E;</span></div>
+          <h3>Дурак</h3>
+          <p>2–6 игроков<br>1 240 онлайн</p>
+          <a class="btn btn-gold btn-block" href="#">Войти</a>
+        </article>
+
+        <article class="table">
+          <div class="mini-card"><span class="red">&#9829;&#xFE0E;</span></div>
+          <h3>Покер</h3>
+          <p>2–9 игроков<br>3 870 онлайн</p>
+          <a class="btn btn-gold btn-block" href="#">Войти</a>
+        </article>
+
+        <article class="table">
+          <div class="mini-card"><span class="red">&#9830;&#xFE0E;</span></div>
+          <h3>Блэкджек</h3>
+          <p>1–7 игроков<br>2 105 онлайн</p>
+          <a class="btn btn-gold btn-block" href="#">Войти</a>
+        </article>
+
+        <article class="table">
+          <div class="mini-card"><span class="black">&#9827;&#xFE0E;</span></div>
+          <h3>Бура</h3>
+          <p>2–4 игрока<br>980 онлайн</p>
+          <a class="btn btn-gold btn-block" href="#">Войти</a>
+        </article>
+
+        <article class="table">
+          <div class="mini-card"><span class="black">&#9824;&#xFE0E;</span></div>
+          <h3>Преферанс</h3>
+          <p>3–4 игрока<br>410 онлайн</p>
+          <a class="btn btn-gold btn-block" href="#">Войти</a>
+        </article>
+
+        <article class="table">
+          <div class="mini-card"><span class="red">&#9829;&#xFE0E;</span></div>
+          <h3>Бридж</h3>
+          <p>4 игрока<br>260 онлайн</p>
+          <a class="btn btn-gold btn-block" href="#">Войти</a>
+        </article>
+
+        <article class="table">
+          <div class="mini-card"><span class="red">&#9830;&#xFE0E;</span></div>
+          <h3>Рамми</h3>
+          <p>2–6 игроков<br>735 онлайн</p>
+          <a class="btn btn-gold btn-block" href="#">Войти</a>
+        </article>
+
+        <article class="table">
+          <div class="mini-card"><span class="black">&#9827;&#xFE0E;</span></div>
+          <h3>Червы</h3>
+          <p>4 игрока<br>520 онлайн</p>
+          <a class="btn btn-gold btn-block" href="#">Войти</a>
+        </article>
+
+        <article class="table">
+          <div class="mini-card"><span class="black">&#9824;&#xFE0E;</span></div>
+          <h3>Баккара</h3>
+          <p>2–8 игроков<br>640 онлайн</p>
+          <a class="btn btn-gold btn-block" href="#">Войти</a>
+        </article>
+
+        <article class="table">
+          <div class="mini-card"><span class="red">&#9829;&#xFE0E;</span></div>
+          <h3>Пасьянс</h3>
+          <p>1 игрок<br>1 560 онлайн</p>
+          <a class="btn btn-gold btn-block" href="#">Войти</a>
+        </article>
+
+      </div>
     </section>
 
     <section class="achievements">
-        <div class="achievements_title">
-            <h2>Достижения</h2>
-            <p>Войди, чтобы копить награды и видеть свой прогресс</p>
-        </div>
-        <div class="achievements_container">
-            <div class="achievement">
-                <div class="status"><img src="" alt=""></div>
-                <h3 class="achievement-title">Первая победа</h3>
-                <p class="achievement-description">Выиграй любой матч</p>
-                <div class="achievement-bar">
-                    (Тут шкала заполнения)
-                    <p>1/1</p>
-                </div>
-            </div>
-        </div>
+      <div class="section-head">
+        <h2>Достижения</h2>
+        <p>Войди, чтобы копить награды и видеть свой прогресс</p>
+      </div>
+      <div class="ach-grid">
+
+        <article class="ach done">
+          <div class="ach-icon">&#10003;</div>
+          <h3>Первая победа</h3>
+          <p>Выиграй любую партию за любым столом.</p>
+          <div class="bar"><span style="width:100%"></span></div>
+          <small>1 / 1</small>
+        </article>
+
+        <article class="ach">
+          <div class="ach-icon">&#9733;</div>
+          <h3>Серия из 5 побед</h3>
+          <p>Выиграй пять партий подряд.</p>
+          <div class="bar"><span style="width:60%"></span></div>
+          <small>3 / 5</small>
+        </article>
+
+        <article class="ach">
+          <div class="ach-icon">&#9733;</div>
+          <h3>Мастер дурака</h3>
+          <p>Одержи 50 побед в «Дураке».</p>
+          <div class="bar"><span style="width:24%"></span></div>
+          <small>12 / 50</small>
+        </article>
+
+        <article class="ach">
+          <div class="ach-icon">&#9733;</div>
+          <h3>Все 10 столов</h3>
+          <p>Сыграй хотя бы раз в каждую игру хаба.</p>
+          <div class="bar"><span style="width:40%"></span></div>
+          <small>4 / 10</small>
+        </article>
+
+      </div>
     </section>
+
+    <footer class="footer">
+      © Карточный хаб · Правила · Поддержка
+    </footer>
+
+  </div>
 </body>
 </html>
