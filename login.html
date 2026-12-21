@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вход — Карточный хаб</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+
+    <header class="auth-header">
+      <a class="logo" href="index.html"><span class="logo-suit">&#9824;&#xFE0E;</span>Карточный хаб</a>
+    </header>
+
+    <main class="auth-layout">
+      <section class="auth-card" aria-labelledby="login-title">
+        <h1 id="login-title">Вход</h1>
+        <p class="auth-lead">С возвращением! Столы ждут.</p>
+
+        <form id="auth-form" novalidate>
+          <div class="field">
+            <label for="login-email">Эл. почта</label>
+            <input id="login-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+            <p class="field-error">Введи адрес почты, например you@example.com</p>
+          </div>
+
+          <div class="field">
+            <label for="login-password">Пароль</label>
+            <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+            <p class="field-error">Введи пароль</p>
+          </div>
+
+          <button class="btn btn-gold btn-block" type="submit">Войти</button>
+          <p class="form-status" role="status" aria-live="polite" data-success="Данные верны. Подключи сервер, чтобы войти."></p>
+        </form>
+
+        <p class="auth-alt">Нет аккаунта? <a href="register.html">Зарегистрироваться</a></p>
+      </section>
+    </main>
+  </div>
+
+  <script src="auth.js"></script>
+</body>
+</html>

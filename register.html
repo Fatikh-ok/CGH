@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Регистрация — Карточный хаб</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+
+    <header class="auth-header">
+      <a class="logo" href="index.html"><span class="logo-suit">&#9824;&#xFE0E;</span>Карточный хаб</a>
+    </header>
+
+    <main class="auth-layout">
+      <section class="auth-card" aria-labelledby="register-title">
+        <h1 id="register-title">Регистрация</h1>
+        <p class="auth-lead">Создай аккаунт и открой достижения.</p>
+
+        <form id="auth-form" novalidate>
+          <div class="field">
+            <label for="reg-nick">Ник</label>
+            <input id="reg-nick" name="nick" type="text" placeholder="Придумай ник" autocomplete="username" minlength="3" maxlength="20" required>
+            <p class="field-error">Ник должен быть от 3 до 20 символов</p>
+          </div>
+
+          <div class="field">
+            <label for="reg-email">Эл. почта</label>
+            <input id="reg-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+            <p class="field-error">Введи адрес почты, например you@example.com</p>
+          </div>
+
+          <div class="field">
+            <label for="reg-password">Пароль</label>
+            <input id="reg-password" name="password" type="password" placeholder="Не короче 8 символов" autocomplete="new-password" minlength="8" required>
+            <p class="field-error">Пароль должен быть не короче 8 символов</p>
+          </div>
+
+          <button class="btn btn-gold btn-block" type="submit">Создать аккаунт</button>
+          <p class="form-status" role="status" aria-live="polite" data-success="Данные верны. Подключи сервер, чтобы создать аккаунт."></p>
+        </form>
+
+        <p class="auth-alt">Уже есть аккаунт? <a href="login.html">Войти</a></p>
+      </section>
+    </main>
+  </div>
+
+  <script src="auth.js"></script>
+</body>
+</html>
