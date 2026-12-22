@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Блэкджек</title>
+<style>
+  body { margin:0; min-height:100vh; background:#14583f; color:#fff; font:18px Georgia,serif; text-align:center; }
+  main { max-width:600px; margin:auto; padding:24px 16px; }
+  .hand { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; min-height:110px; }
+  .card { width:70px; height:100px; background:#fff; color:#111; border-radius:8px; display:grid; place-items:center; font-size:26px; }
+  .red { color:#b3202a; }
+  .back { background:#7a1f2b; border:3px solid #fff; box-sizing:border-box; }
+  button { font:inherit; margin:6px; padding:10px 22px; border:0; border-radius:6px; background:#f2c14e; color:#111; cursor:pointer; }
+  button:disabled { opacity:.4; cursor:default; }
+</style>
+<main>
+  <h1>Блэкджек</h1>
+  <h2 id="ds">Дилер</h2><div class="hand" id="dealer"></div>
+  <h2 id="ps">Вы</h2><div class="hand" id="player"></div>
+  <p id="msg" aria-live="polite"></p>
+  <button id="new">Новая партия</button>
+  <button id="hit" disabled>Ещё</button>
+  <button id="stand" disabled>Хватит</button>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const API = "/api/blackjack/games";
+const TEXT = { win: "Вы выиграли!", lose: "Вы проиграли", push: "Ничья" };
+let game = null, busy = false;
+
+function cardEl(c) {
+  const el = document.createElement("div");
+  el.className = "card" + (!c ? " back" : "♥♦".includes(c.suit) ? " red" : "");
+  el.textContent = c ? c.rank + c.suit : "";
+  return el;
+}
+
+function render() {
+  const active = game && !game.result;
+  if (game) {
+    $("player").replaceChildren(...game.player.map(cardEl));
+    $("dealer").replaceChildren(...game.dealer.map(cardEl), ...(active ? [cardEl(null)] : []));
+    $("ps").textContent = "Вы: " + game.player_score;
+    $("ds").textContent = "Дилер: " + game.dealer_score;
+    $("msg").textContent = TEXT[game.result] || "Ваш ход";
+  }
+  $("new").disabled = busy || active;
+  $("hit").disabled = $("stand").disabled = busy || !active;
+}
+
+async function call(path, method = "POST") {
+  busy = true; render();
+  let error = "";
+  try {
+    const token = localStorage.getItem("token"); // как сохраняет страница логина
+    const res = await fetch(API + path, { method, headers: token ? { Authorization: "Bearer " + token } : {} });
+    if (res.ok) game = await res.json();
+    else if (res.status !== 404 || method !== "GET") error = (await res.json()).detail;
+  } catch { error = "Нет связи с сервером"; }
+  busy = false; render();
+  if (error) $("msg").textContent = error;
+}
+
+$("new").onclick = () => call("");
+$("hit").onclick = () => call(`/${game.id}/hit`);
+$("stand").onclick = () => call(`/${game.id}/stand`);
+call("/current", "GET");
+</script>
+</html>
