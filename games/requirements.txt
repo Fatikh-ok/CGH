@@ -1,4 +1,4 @@
 fastapi
 uvicorn[standard]
 PyJWT
-pytest # для автоматической проверки всех файлов test_...
+pytest

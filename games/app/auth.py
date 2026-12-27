@@ -1,12 +1,10 @@
-# тут получаем и проверяем токен от джавы
-
 import os
 
 import jwt
 from fastapi import Header, HTTPException
 
-DEV_MODE = os.getenv("DEV_MODE") == "1"   # чтобы зайти без токена локально
-SECRET = os.getenv("JWT_SECRET", "")      # тот же секрет что и в джаве
+DEV_MODE = os.getenv("DEV_MODE") == "1"   # только для локальной разработки
+SECRET = os.getenv("JWT_SECRET", "")      # тот же секрет, что и в Java
 
 
 def get_user_id(authorization: str | None = Header(None)) -> str:

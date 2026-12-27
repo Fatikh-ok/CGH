@@ -4,8 +4,7 @@
     source .venv/bin/activate          # Windows: .venv\Scripts\activate
     pip install -r requirements.txt
     pytest
-    set DEV_MODE=1 
-    uvicorn app.main:app --reload
+    DEV_MODE=1 uvicorn app.main:app --reload
     # PowerShell: $env:DEV_MODE="1"; uvicorn app.main:app --reload
 
 Игра: http://localhost:8000/blackjack/  
@@ -19,41 +18,10 @@ API: http://localhost:8000/docs
 
 `DEV_MODE=1` отключает вход. На настоящем сервере его не включать.
 
-# Общая структура в играх
-games/
-  app/
-    main.py              # создаёт приложение, подключает роутеры игр
-    auth.py              # общая проверка токена (согласовать с джавой)
-    common/
-      cards.py           # Card, колода, перемешивание
-      storage.py         # хранение партий и блокировка
-    blackjack/
-      logic.py
-      schemas.py
-      service.py
-      router.py
-    war/                 # допустим это еще 4 игры
-    video_poker/
-    high_low/
-    solitaire/
-  static/
-    common/
-      cards.css          # вид карт
-      api.js             # fetch с токеном
-    blackjack/index.html
-    war/index.html
-    video_poker/index.html
-    high_low/index.html
-    solitaire/index.html
-  tests/                 # для тестирования логики игр
-    test_cards.py        # примеры файлов для тестирования игр
-    test_blackjack.py
-    test_war.py
-    test_video_poker.py
-    test_high_low.py
-    test_solitaire.py
-  requirements.txt
-  README.md
+## Результат сессии
+По кнопке «Закончить сессию» Python отправляет POST на `JAVA_URL` с заголовком
+`X-Service-Key` (переменная `SERVICE_KEY`, такая же в Java):
 
-# Комменты
-В static просто тестовый фронт, потом заменить
+    {"userId": "42", "game": "blackjack", "wins": 3}
+
+Java проверяет ключ и отвечает кодом 2xx. Без `JAVA_URL` победы печатаются в консоль.

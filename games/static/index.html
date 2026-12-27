@@ -21,10 +21,11 @@
   <button id="new">Новая партия</button>
   <button id="hit" disabled>Ещё</button>
   <button id="stand" disabled>Хватит</button>
+  <p><button id="end">Выйти из игры</button></p>
 </main>
 <script>
 const $ = id => document.getElementById(id);
-const API = "/api/blackjack/games";
+const API = "/api/blackjack";
 const TEXT = { win: "Вы выиграли!", lose: "Вы проиграли", push: "Ничья" };
 let game = null, busy = false;
 
@@ -44,7 +45,7 @@ function render() {
     $("ds").textContent = "Дилер: " + game.dealer_score;
     $("msg").textContent = TEXT[game.result] || "Ваш ход";
   }
-  $("new").disabled = busy || active;
+  $("new").disabled = $("end").disabled = busy || active;
   $("hit").disabled = $("stand").disabled = busy || !active;
 }
 
@@ -54,16 +55,24 @@ async function call(path, method = "POST") {
   try {
     const token = localStorage.getItem("token"); // как сохраняет страница логина
     const res = await fetch(API + path, { method, headers: token ? { Authorization: "Bearer " + token } : {} });
-    if (res.ok) game = await res.json();
+    if (res.ok) {
+      const data = await res.json();
+      if (path === "/session/end") {
+        location.href = "/";   // адрес главной страницы хаба
+        return;
+      } 
+      game = data;
+    }
     else if (res.status !== 404 || method !== "GET") error = (await res.json()).detail;
   } catch { error = "Нет связи с сервером"; }
   busy = false; render();
   if (error) $("msg").textContent = error;
 }
 
-$("new").onclick = () => call("");
-$("hit").onclick = () => call(`/${game.id}/hit`);
-$("stand").onclick = () => call(`/${game.id}/stand`);
-call("/current", "GET");
+$("new").onclick = () => call("/games");
+$("hit").onclick = () => call(`/games/${game.id}/hit`);
+$("stand").onclick = () => call(`/games/${game.id}/stand`);
+$("end").onclick = () => call("/session/end");
+call("/games/current", "GET");
 </script>
 </html>
