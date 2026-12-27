@@ -1,6 +1,7 @@
 package kz.cardgamehub.config;
 
 import jakarta.servlet.http.HttpServletResponse;
+import kz.cardgamehub.repository.UserRepository;
 import kz.cardgamehub.service.JwtService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -21,7 +22,7 @@ public class SecurityConfig {
     }
 
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http, JwtService jwtService) throws Exception {
+    public SecurityFilterChain securityFilterChain(HttpSecurity http, JwtService jwtService, UserRepository userRepository) throws Exception {
         http.csrf(csrf -> csrf.disable()).exceptionHandling(exception ->
                         exception.authenticationEntryPoint((request, response, authException) ->
                                 response.sendError(HttpServletResponse.SC_UNAUTHORIZED)
@@ -33,10 +34,11 @@ public class SecurityConfig {
             auth.requestMatchers(HttpMethod.POST, "/api/games/**").hasRole("ADMIN");
             auth.requestMatchers(HttpMethod.PUT, "/api/games/**").hasRole("ADMIN");
             auth.requestMatchers(HttpMethod.DELETE, "/api/games/**").hasRole("ADMIN");
+            auth.requestMatchers(HttpMethod.POST, "/api/game-results").permitAll();
 
             auth.anyRequest().permitAll();
         });
-        http.addFilterBefore(new JwtAuthenticationFilter(jwtService), UsernamePasswordAuthenticationFilter.class).sessionManagement(session ->
+        http.addFilterBefore(new JwtAuthenticationFilter(jwtService, userRepository), UsernamePasswordAuthenticationFilter.class).sessionManagement(session ->
                 session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
         );
         return http.build();

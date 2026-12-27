@@ -4,6 +4,8 @@ import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import kz.cardgamehub.entity.User;
+import kz.cardgamehub.repository.UserRepository;
 import kz.cardgamehub.service.JwtService;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -15,9 +17,12 @@ import io.jsonwebtoken.JwtException;
 
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
     private final JwtService jwtService;
+    private final UserRepository userRepository;
 
-    public JwtAuthenticationFilter(JwtService jwtService){
+    public JwtAuthenticationFilter(JwtService jwtService, UserRepository userRepository){
+
         this.jwtService = jwtService;
+        this.userRepository = userRepository;
     }
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
@@ -26,7 +31,10 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             if(authHeader != null && authHeader.startsWith("Bearer ")){
                 String token = authHeader.substring(7);
                 Integer userId = jwtService.extractUserId(token);
-                String userRole = jwtService.extractUserRole(token);
+                User user = userRepository.findById(userId)
+                        .orElseThrow(() -> new JwtException("..."));
+
+                String userRole = user.getRole();
                 SimpleGrantedAuthority simpleGrantedAuthority = new SimpleGrantedAuthority("ROLE_" + userRole);
                 List<SimpleGrantedAuthority> authorities = List.of(simpleGrantedAuthority);
                 UsernamePasswordAuthenticationToken usernamePasswordAuthenticationToken = new UsernamePasswordAuthenticationToken(userId, null, authorities);

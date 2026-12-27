@@ -2,8 +2,8 @@ package kz.cardgamehub.repository;
 
 import kz.cardgamehub.entity.Game;
 import org.springframework.data.jpa.repository.JpaRepository;
-import java.util.List;
+import java.util.Optional;
 
 public interface GameRepository extends JpaRepository<Game, Integer> {
-    List<Game> findByLanguage(String language);
+    Optional<Game> findByCode(String code);
 }

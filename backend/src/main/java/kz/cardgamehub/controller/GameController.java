@@ -2,6 +2,7 @@ package kz.cardgamehub.controller;
 
 import jakarta.validation.Valid;
 import kz.cardgamehub.dto.CreateGameDTO;
+import kz.cardgamehub.dto.UpdateGameDTO;
 import org.springframework.web.bind.annotation.*;
 import kz.cardgamehub.dto.GameDTO;
 import kz.cardgamehub.service.GameService;
@@ -25,7 +26,7 @@ public class GameController {
     }
 
     @GetMapping("/api/games/{id}")
-    public GameDTO getGameById(@PathVariable int id){
+    public GameDTO getGameById(@PathVariable Integer id){
         return gameService.getGame(id);
     }
 
@@ -35,8 +36,8 @@ public class GameController {
     }
 
     @PutMapping("/api/games/{id}")
-    public GameDTO putGameById(@Valid @RequestBody CreateGameDTO gameDTO,@PathVariable int id) { return gameService.putGame(gameDTO, id); }
+    public GameDTO putGameById(@Valid @RequestBody UpdateGameDTO gameDTO,@PathVariable Integer id) { return gameService.putGame(gameDTO, id); }
 
     @DeleteMapping("/api/games/{id}")
-    public void deleteGameById(@PathVariable int id) { gameService.deleteGame(id);}
+    public void deleteGameById(@PathVariable Integer id) { gameService.deleteGame(id);}
 }

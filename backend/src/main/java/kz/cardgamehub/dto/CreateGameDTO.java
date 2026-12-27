@@ -1,34 +1,34 @@
 package kz.cardgamehub.dto;
 
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 
 public class CreateGameDTO {
     @NotBlank
+    @Size(max = 50)
+    private String code;
+    @NotBlank
+    @Size(max = 100)
     private String name;
-    @NotBlank
-    private String language;
-    @NotBlank
-    private String genre;
+    @Size(max = 500)
+    private String description;
 
     public CreateGameDTO(){
 
     }
 
-    public CreateGameDTO(String name, String language,String genre){
+    public CreateGameDTO(String code,String name, String description){
+        this.code = code;
         this.name = name;
-        this.language = language;
-        this.genre = genre;
+        this.description = description;
     }
-
+    public String getCode(){
+        return code;
+    }
     public String getName(){
         return name;
     }
-
-    public String getLanguage(){
-        return language;
-    }
-
-    public String getGenre(){
-        return genre;
+    public String getDescription(){
+        return description;
     }
 }

@@ -17,3 +17,6 @@ spring:
 
 jwt:
   secret: ${JWT_SECRET}
+
+service:
+  key: ${SERVICE_KEY}

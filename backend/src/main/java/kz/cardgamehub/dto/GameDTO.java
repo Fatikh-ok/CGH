@@ -1,29 +1,29 @@
 package kz.cardgamehub.dto;
 
 public class GameDTO {
-    private int id;
+    private Integer id;
+    private String code;
     private String name;
-    private String language;
-    private String genre;
+    private String description;
+    private Boolean enabled;
 
-    public GameDTO(int id, String name, String language,String genre){
+    public GameDTO(Integer id,String code, String name, String description,Boolean enabled){
         this.id = id;
+        this.code = code;
         this.name = name;
-        this.language = language;
-        this.genre = genre;
+        this.description = description;
+        this.enabled = enabled;
     }
 
-    public int getId(){ return id; }
-
+    public Integer getId(){ return id; }
+    public String getCode() { return code; }
     public String getName(){
         return name;
     }
-
-    public String getLanguage(){
-        return language;
+    public String getDescription(){
+        return description;
     }
-
-    public String getGenre(){
-        return genre;
+    public Boolean getEnabled(){
+        return enabled;
     }
 }
