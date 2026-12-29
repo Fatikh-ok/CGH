@@ -58,7 +58,7 @@ async function call(path, method = "POST") {
     if (res.ok) {
       const data = await res.json();
       if (path === "/session/end") {
-        location.href = "/";   // адрес главной страницы хаба
+        location.href = "/";   // главная страница хаба
         return;
       } 
       game = data;
@@ -68,6 +68,13 @@ async function call(path, method = "POST") {
   busy = false; render();
   if (error) $("msg").textContent = error;
 }
+
+// отправляем победы без кнопки
+window.addEventListener("pagehide", () => {
+  const token = localStorage.getItem("token");
+  fetch(API + "/session/leave", { method: "POST", keepalive: true,
+    headers: token ? { Authorization: "Bearer " + token } : {} });
+});
 
 $("new").onclick = () => call("/games");
 $("hit").onclick = () => call(`/games/${game.id}/hit`);

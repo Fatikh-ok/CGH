@@ -8,6 +8,7 @@ class Card(BaseModel):
 
 class GameState(BaseModel):
     id: str
+    session_id: str | None
     player: list[Card]
     dealer: list[Card]
     player_score: int

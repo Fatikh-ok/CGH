@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дурак</title>
+<style>
+  body { margin:0; min-height:100vh; background:#14583f; color:#fff; font:18px Georgia,serif; text-align:center; }
+  main { max-width:600px; margin:auto; padding:24px 16px; }
+  .hand { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; min-height:110px; }
+  .card { width:70px; height:100px; background:#fff; color:#111; border-radius:8px; display:grid; place-items:center; font-size:26px; }
+  .red { color:#b3202a; }
+  .hand button.card { margin:0; padding:0; font-size:26px; background:#fff; }
+  .hand button.red { color:#b3202a; }
+  .pair { display:grid; gap:4px; align-content:start; }
+  button { font:inherit; margin:6px; padding:10px 22px; border:0; border-radius:6px; background:#f2c14e; color:#111; cursor:pointer; }
+  button:disabled { opacity:.4; cursor:default; }
+</style>
+<main>
+  <h1>Дурак</h1>
+  <p id="info"></p>
+  <h2>Стол</h2><div class="hand" id="table"></div>
+  <h2>Ваши карты</h2><div class="hand" id="hand"></div>
+  <p id="msg" aria-live="polite"></p>
+  <button id="new">Новая партия</button>
+  <button id="done" disabled>Бито</button>
+  <button id="take" disabled>Беру</button>
+  <p><button id="end">Выйти из игры</button></p>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const API = "/api/durak";
+const TEXT = { win: "Вы выиграли!", lose: "Вы проиграли", push: "Ничья" };
+let game = null, busy = false;
+
+function cardEl(c, tag = "div") {
+  const el = document.createElement(tag);
+  el.className = "card" + ("♥♦".includes(c.suit) ? " red" : "");
+  el.textContent = c.rank + c.suit;
+  return el;
+}
+
+function render() {
+  const active = game && !game.result;
+  const attacking = active && game.attacker === "player";
+  if (game) {
+    $("table").replaceChildren(...game.table.map(p => {
+      const el = document.createElement("div");
+      el.className = "pair";
+      el.append(cardEl(p.attack), ...(p.defence ? [cardEl(p.defence)] : []));
+      return el;
+    }));
+    $("hand").replaceChildren(...game.hand.map(c => {
+      const el = cardEl(c, "button");
+      el.disabled = busy || !active;
+      el.onclick = () => call(`/games/${game.id}/${attacking ? "attack" : "defend"}`, "POST", c);
+      return el;
+    }));
+    $("info").textContent = `Козырь: ${game.trump} · в колоде: ${game.deck_left} · у бота: ${game.bot_cards}`;
+    $("msg").textContent = TEXT[game.result] || (attacking ? "Ваш ход" : "Отбивайтесь");
+  }
+  $("new").disabled = $("end").disabled = busy || active;
+  $("done").disabled = busy || !attacking || !game.table.length;
+  $("take").disabled = busy || !active || attacking;
+}
+
+async function call(path, method = "POST", body) {
+  busy = true; render();
+  let error = "";
+  try {
+    const token = localStorage.getItem("token"); // как сохраняет страница логина
+    const headers = token ? { Authorization: "Bearer " + token } : {};
+    if (body) headers["Content-Type"] = "application/json";
+    const res = await fetch(API + path, { method, headers, body: body && JSON.stringify(body) });
+    if (res.ok) {
+      const data = await res.json();
+      if (path === "/session/end") {
+        location.href = "/";   // главная страница хаба
+        return;
+      } 
+      game = data;
+    }
+    else if (res.status !== 404 || method !== "GET") error = (await res.json()).detail;
+  } catch { error = "Нет связи с сервером"; }
+  busy = false; render();
+  if (error) $("msg").textContent = error;
+}
+
+// отправляем победы без кнопки
+window.addEventListener("pagehide", () => {
+  const token = localStorage.getItem("token");
+  fetch(API + "/session/leave", { method: "POST", keepalive: true,
+    headers: token ? { Authorization: "Bearer " + token } : {} });
+});
+
+$("new").onclick = () => call("/games");
+$("done").onclick = () => call(`/games/${game.id}/done`);
+$("take").onclick = () => call(`/games/${game.id}/take`);
+$("end").onclick = () => call("/session/end");
+call("/games/current", "GET");
+</script>
+</html>

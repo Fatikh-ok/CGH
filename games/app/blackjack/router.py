@@ -1,33 +1,20 @@
-from fastapi import APIRouter, Depends
+from fastapi import Depends
 
 from app.auth import get_user_id
+from app.router import game_router
 
-from . import service
+from .logic import Game
 from .schemas import GameState
+from .service import sessions
 
-router = APIRouter(prefix="/api/blackjack", tags=["blackjack"])
-
-
-@router.post("/games", response_model=GameState)
-def start(user: str = Depends(get_user_id)):
-    return service.start(user)
-
-
-@router.get("/games/current", response_model=GameState)
-def current(user: str = Depends(get_user_id)):
-    return service.current(user)
+router = game_router(sessions, GameState)
 
 
 @router.post("/games/{game_id}/hit", response_model=GameState)
 def hit(game_id: str, user: str = Depends(get_user_id)):
-    return service.act(user, game_id, "hit")
+    return sessions.act(user, game_id, Game.hit)
 
 
 @router.post("/games/{game_id}/stand", response_model=GameState)
 def stand(game_id: str, user: str = Depends(get_user_id)):
-    return service.act(user, game_id, "stand")
-
-
-@router.post("/session/end")
-def end_session(user: str = Depends(get_user_id)):
-    return service.end_session(user)
+    return sessions.act(user, game_id, Game.stand)
