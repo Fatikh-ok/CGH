@@ -13,6 +13,7 @@ from app.durak.service import sessions as durak
 # Все игры равны. Новая игра добавляется одной строкой сюда.
 GAMES = [(blackjack, blackjack_router), (durak, durak_router)]
 STATIC = Path(__file__).resolve().parent.parent / "static"
+FRONT = Path(__file__).resolve().parents[2] / "front"
 
 
 def flush_all(everyone: bool = False):
@@ -41,3 +42,7 @@ app = FastAPI(title="Карточный хаб: игры", lifespan=lifespan)
 for sessions, router in GAMES:
     app.include_router(router)
     app.mount(f"/{sessions.code}", StaticFiles(directory=STATIC / sessions.code, html=True))
+
+# Главная страница хаба и игры используют один origin, поэтому общий localStorage
+# с JWT доступен и фронтенду, и игровым страницам. Этот mount должен быть последним.
+app.mount("/", StaticFiles(directory=FRONT, html=True), name="front")

@@ -327,3 +327,32 @@ h2 {
   .auth-card { padding: 28px 20px; }
   .auth-card h1 { font-size: 34px; }
 }
+
+/* Состояние аккаунта и ответы API */
+.account-name {
+  display: inline-flex;
+  align-items: center;
+  color: var(--cream);
+  font-size: 16px;
+  font-weight: 600;
+  padding: 0 8px;
+}
+#logout-button { font: 600 15px var(--sans); cursor: pointer; }
+.form-status.error { color: var(--red-text); }
+.auth-card form .btn:disabled { opacity: .65; cursor: wait; }
+
+
+/* Сообщения в секции достижений */
+.achievements-message {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  font-size: 17px;
+  padding: 12px 0;
+}
+.achievements-message a {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.achievements-message a:hover { filter: brightness(1.15); }
+.ach small { line-height: 1.5; }

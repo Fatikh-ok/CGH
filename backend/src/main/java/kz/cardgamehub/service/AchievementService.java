@@ -4,7 +4,12 @@ import kz.cardgamehub.entity.*;
 import kz.cardgamehub.repository.*;
 import org.springframework.stereotype.Service;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
+import kz.cardgamehub.dto.AchievementDTO;
+import java.util.Map;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 @Service
 public class AchievementService {
@@ -106,5 +111,32 @@ public class AchievementService {
 
         UserAchievement userAchievement = new UserAchievement(user, achievement, LocalDateTime.now());
         userAchievementRepository.save(userAchievement);
+    }
+
+    public List<AchievementDTO> getUserAchievements(Integer userId) {
+
+        List<Achievement> achievements = achievementRepository.findAll();
+        List<UserAchievement> unlocked = userAchievementRepository.findByUser_Id(userId);
+        List<AchievementDTO> result = new ArrayList<>();
+
+        for (Achievement achievement : achievements) {
+            boolean isUnlocked = false;
+            LocalDateTime unlockedAt = null;
+            for (UserAchievement userAchievement : unlocked) {
+                if (userAchievement.getAchievement().getId().equals(achievement.getId())) {
+                    isUnlocked = true;
+                    unlockedAt = userAchievement.getUnlockedAt();
+                    break;
+                }
+            }
+            result.add(new AchievementDTO(
+                    achievement.getId(),
+                    achievement.getName(),
+                    achievement.getDescription(),
+                    isUnlocked,
+                    unlockedAt
+            ));
+        }
+        return result;
     }
 }

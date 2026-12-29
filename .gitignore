@@ -3,3 +3,8 @@
 **/.env
 **/application-local.yml
 **/application-local.yaml
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
